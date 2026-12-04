@@ -28,8 +28,7 @@ Check if the service is alive.
 {
   "status": "ok",
   "timestamp": "2026-09-25T11:30:00.000Z",
-  "uptime": 12.34,
-  "version": "v54"
+  "version": "v53"
 }
 ```
 
@@ -271,6 +270,54 @@ Content-Type: application/json
 curl -X POST https://karsenal-api.netlify.app/.netlify/functions/deck-json \
   -H "Content-Type: application/json" \
   -d '{"deckCode":"%%5a|jvpy;j3xAyc;czydj1bPmI;ggbKpEy6"}'
+```
+
+## /cards 卡牌数据
+
+```
+https://karsenal-api.netlify.app/.netlify/functions/cards
+```
+
+Method：`GET/POST`
+
+获取`data.json`数据
+
+Obtain `data.json` data
+
+### 请求头 Request Header
+
+```
+Content-Type: application/json
+```
+
+### 请求体 Request Body
+
+| 参数 Item | 类型 Type | 默认值 Default | 描述 Description |
+| --- | :---: | :---: | --- |
+| lang | string | - | 指定返回语言 Specify language |
+| fields | \[string\] | - | 返回特定字段 Return specific fields |
+
+### 响应格式 Response Format
+
+```json
+{
+  "version": "v53",
+  "cards": [
+    {
+      "cardId": "the_war_machine",
+      "importId": "bK",
+      "reserved": false,
+      "title": "战争机器",
+      …
+    }
+  ]
+}
+```
+
+### 示例 Example
+
+```bash
+curl https://karsenal-api.netlify.app/.netlify/functions/cards?lang=zh-Hans
 ```
 
 ## 许可 License
