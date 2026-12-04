@@ -28,6 +28,7 @@ Check if the service is alive.
 {
   "status": "ok",
   "timestamp": "2026-09-25T11:30:00.000Z",
+  "uptime": 12.34,
   "version": "v53"
 }
 ```
