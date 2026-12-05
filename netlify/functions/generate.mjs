@@ -182,7 +182,7 @@ async function preloadFactionIcons() {
 function getCardImageUrl(imgName, lang, version) {
   if (!imgName) return "";
   const ver = version || DEFAULT_VERSION;
-  return `https://www.kards.com/images/card/${ver}/${lang}/${imgName}`;
+  return `https://www.kardsplayer.com/images/card/${ver}/${lang}/${imgName}`;
 }
 
 async function loadCardImageBuffer(imgName, lang, version) {
@@ -193,7 +193,7 @@ async function loadCardImageBuffer(imgName, lang, version) {
     const response = await fetch(url, {
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-        'Referer': 'https://www.kards.com/',
+        'Referer': 'https://www.kardsplayer.com/',
         'Accept': 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8'
       }
     });
