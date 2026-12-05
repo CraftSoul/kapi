@@ -4,7 +4,7 @@ import { fileURLToPath } from 'url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
-const VERSION = 'v54';
+const VERSION = 'v53';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',

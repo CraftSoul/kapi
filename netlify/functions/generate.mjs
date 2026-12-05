@@ -134,7 +134,7 @@ function ensureFont() {
 ensureFont();
 
 // ==================== 常量 ====================
-const VERSION = 54;
+const VERSION = 53;
 const DEFAULT_VERSION = `v${VERSION}`;
 const factionNames = {
   soviet: "苏联", usa: "美国", poland: "波兰", neutral: "中立", japan: "日本",
@@ -188,11 +188,15 @@ function getCardImageUrl(imgName, lang, version) {
 async function loadCardImageBuffer(imgName, lang, version) {
   if (!imgName) return null;
   const url = getCardImageUrl(imgName, lang, version);
-  if (imageBufferCache.has(url)) {
-    return imageBufferCache.get(url);
-  }
+  if (imageBufferCache.has(url)) return imageBufferCache.get(url);
   try {
-    const response = await fetch(url);
+    const response = await fetch(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'Referer': 'https://www.kards.com/',
+        'Accept': 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8'
+      }
+    });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const arrayBuffer = await response.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
