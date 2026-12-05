@@ -298,6 +298,10 @@ Content-Type: application/json
 | lang | string | - | 指定返回语言 Specify language |
 | fields | \[string\] | - | 返回特定字段 Return specific fields |
 
+未指定`lang`时，`title`和`text`字段返回json结构
+
+When `lang` is not specified, the `title` and `text` fields return a JSON structure.
+
 ### 响应格式 Response Format
 
 ```json
@@ -311,6 +315,7 @@ Content-Type: application/json
       "title": "战争机器",
       …
     }
+    …
   ]
 }
 ```
