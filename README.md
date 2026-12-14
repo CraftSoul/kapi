@@ -50,6 +50,7 @@ Method：`POST`
 生成KARDS卡组图片
 
 Generate KARDS deck images.
+<img width="2500" height="1404" alt="deck_2026-12-14-18-00-36" src="https://github.com/user-attachments/assets/e2c8443f-00e2-42ff-843d-d5645285fe13" />
 
 ### 请求头 Request Header
 
